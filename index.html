@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">TaskFlow</h1>
+            <p class="subtitle">Stay organized, get things done</p>
+        </header>
+
+        <main class="main">
+            <!-- Add Task Section -->
+            <div class="add-task-container">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                    >
+                    <button id="addBtn" class="add-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">
+                    All <span class="count" id="countAll">0</span>
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    Active <span class="count" id="countActive">0</span>
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    Completed <span class="count" id="countCompleted">0</span>
+                </button>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list-container">
+                <ul id="taskList" class="task-list">
+                    <!-- Tasks will be rendered here -->
+                </ul>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                        </svg>
+                    </div>
+                    <h3 class="empty-title">No tasks yet</h3>
+                    <p class="empty-text">Add a task above to get started</p>
+                </div>
+            </div>
+
+            <!-- Clear Completed -->
+            <div class="footer-actions">
+                <span id="itemsLeft" class="items-left">0 items left</span>
+                <button id="clearCompleted" class="clear-btn hidden">Clear completed</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Press <kbd>Enter</kbd> to add a task</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
